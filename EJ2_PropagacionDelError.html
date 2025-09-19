@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Ley de Enfriamiento de Newton</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f8ff; /* Fondo azul muy claro */
+      color: #002147; /* Texto azul oscuro */
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar fija */
+    nav {
+      background-color: #ffffff; /* Fondo blanco */
+      padding: 12px 20px;
+      display: flex;
+      justify-content: flex-start;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #002147; /* Azul oscuro */
+      text-decoration: none;
+      margin-right: 20px;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #1e90ff; /* Azul más brillante */
+    }
+
+    /* Contenedor principal */
+    .container {
+      background: #ffffff; /* Blanco para resaltar sobre el fondo azul claro */
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      max-width: 500px;
+      width: 90%;
+      text-align: center;
+      margin: 120px auto 60px auto; /* Ajuste por navbar fijo */
+      flex-grow: 1;
+    }
+
+    h1 {
+      color: #1e90ff; /* Azul brillante */
+      margin-bottom: 25px;
+      font-size: 1.8em;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.1em;
+      color: #002147;
+    }
+
+    input {
+      padding: 12px;
+      width: 100%;
+      max-width: 350px;
+      border: 1px solid #1e90ff;
+      border-radius: 8px;
+      font-size: 1em;
+      text-align: center;
+      margin-bottom: 20px;
+      background: #f0f8ff;
+      color: #002147;
+    }
+
+    button {
+      padding: 14px 24px;
+      background-color: #1e90ff;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    button:hover {
+      background-color: #63b3ed; /* Azul más claro al hover */
+      transform: scale(1.05);
+    }
+
+    .result-box {
+      margin-top: 30px;
+      background: #f0f8ff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.05);
+      color: #002147;
+    }
+
+    .result-box p {
+      margin: 12px 0;
+      font-size: 1.05em;
+    }
+
+    footer {
+      background-color: #ffffff;
+      color: #002147;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 1em;
+      font-weight: bold;
+      margin-top: auto;
+      box-shadow: 0 -2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="index.html">Inicio</a>
+    <a href="EJ1_PropagacionDelError.html">Edad Por Carbono-14</a>
+    <a href="EJ2_PropagacionDelError.html">Ley de Enfriamiento de Newton</a>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container">
+    <h1>🧪 Calculadora Ley de Enfriamiento de Newton</h1>
+
+    <label for="hora">Hora en que se encontró el cuerpo:</label>
+    <input type="time" id="hora" value="21:18">
+
+    <label for="T1">Temperatura inicial medida (°F):</label>
+    <input type="number" id="T1" value="79.5" step="0.1">
+
+    <label for="T2">Temperatura una hora después (°F):</label>
+    <input type="number" id="T2" value="78.0" step="0.1">
+
+    <label for="Ts">Temperatura ambiente (°F):</label>
+    <input type="number" id="Ts" value="69" step="0.1">
+
+    <label for="Tn">Temperatura normal del cuerpo (°F):</label>
+    <input type="number" id="Tn" value="98.6" step="0.1">
+
+    <button onclick="calcular()">Calcular hora de muerte</button>
+
+    <div class="result-box" id="resultado"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    Realizado por Diana Cecilia Flores Chacón
+  </footer>
+
+  <script>
+    function calcular() {
+      const horaInput = document.getElementById("hora").value;
+      const [hora, minuto] = horaInput.split(":").map(Number);
+      const fechaEncontrado = new Date(2025, 0, 1, hora, minuto);
+
+      const T1 = parseFloat(document.getElementById("T1").value);
+      const T2 = parseFloat(document.getElementById("T2").value);
+      const Ts = parseFloat(document.getElementById("Ts").value);
+      const Tn = parseFloat(document.getElementById("Tn").value);
+
+      const k = -Math.log((T2 - Ts) / (T1 - Ts)) / 1;
+      const t = -Math.log((T1 - Ts) / (Tn - Ts)) / k;
+
+      const fechaMuerte = new Date(fechaEncontrado.getTime() - t * 60 * 60 * 1000);
+
+      document.getElementById("resultado").innerHTML = `
+        <p>🔬 Constante de enfriamiento (k): <strong>${k.toFixed(6)}</strong> 1/h</p>
+        <p>⏳ Tiempo desde la muerte hasta la primera medición: <strong>${t.toFixed(2)} horas</strong></p>
+        <p>📅 Hora estimada de la muerte: <strong>${fechaMuerte.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</strong></p>
+      `;
+    }
+  </script>
+</body>
+</html>

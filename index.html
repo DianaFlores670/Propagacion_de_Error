@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página Principal</title>
+  <style>
+    body {
+      background-color: #f0f8ff; /* Fondo azul muy claro */
+      color: #002147; /* Texto azul oscuro */
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    nav {
+      background-color: #ffffff; /* Blanco */
+      padding: 15px 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #002147; /* Azul oscuro */
+      text-decoration: none;
+      margin-right: 25px;
+      font-size: 1.1em;
+      font-weight: bold;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #1e90ff; /* Azul brillante */
+    }
+
+    /* Contenedor principal */
+    .container {
+      text-align: center;
+      margin-top: 100px; /* espacio navbar fijo */
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      width: 90%;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    h1 {
+      font-size: 1.8em;
+      margin-bottom: 25px;
+      color: #1e90ff; /* Azul brillante */
+    }
+
+    /* Botones menú vertical */
+    .menu-boton {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background-color: #ffffff; /* Blanco */
+      color: #1e90ff; /* Azul brillante */
+      text-decoration: none;
+      font-size: 1.2em;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.3s ease, transform 0.2s ease;
+      border: 2px solid #1e90ff;
+    }
+
+    .menu-boton:hover {
+      background-color: #1e90ff; /* Azul brillante al pasar el mouse */
+      color: #ffffff;
+      transform: scale(1.03);
+    }
+
+    footer {
+      background-color: #ffffff;
+      color: #002147;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 0.9em;
+      font-weight: bold;
+      margin-top: auto;
+      box-shadow: 0 -4px 6px rgba(0,0,0,0.1);
+    }
+
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="Menu_Ejercicios.html">Inicio</a>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="container">
+    <h1>Explora ejercicios interactivos sobre la Propagación del Error</h1>
+
+    <a class="menu-boton" href="EJ1_PropagacionDelError.html">
+      Click para ir a "Calculadora de Edad por Carbono-14"
+    </a>
+    <a class="menu-boton" href="EJ2_PropagacionDelError.html">
+      Click para ir a "Calculadora de Ley de Enfriamiento de Newton"
+    </a>
+  </div>
+
+  <footer>
+    Realizado por Diana Cecilia Flores Chacón
+  </footer>
+</body>
+</html>
